@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>01:29 in Bangalore</title>
+<style>
+:root{
+  --night:#14112a;
+  --night-2:#1b1734;
+  --veil:rgba(255,255,255,.05);
+  --edge:rgba(255,255,255,.10);
+  --cream:#f6efe6;
+  --muted:#a99cc4;
+  --lamp:#f3c58e;
+  --rose:#e08fa0;
+
+  --mono:ui-monospace,"SF Mono","SFMono-Regular","JetBrains Mono","Roboto Mono",Menlo,Consolas,monospace;
+  --sans:"Helvetica Neue",Helvetica,Inter,system-ui,-apple-system,Arial,sans-serif;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+}
+
+*{box-sizing:border-box}
+html{color-scheme:dark}
+
+body{
+  margin:0;
+  min-height:100vh;
+  background:
+    radial-gradient(90% 55% at 50% -8%, rgba(243,197,142,.16), transparent 62%),
+    radial-gradient(70% 45% at 82% 108%, rgba(224,143,160,.12), transparent 60%),
+    linear-gradient(180deg,var(--night-2),var(--night) 60%,#100e22);
+  background-attachment:fixed;
+  color:var(--cream);
+  font-family:var(--sans);
+  -webkit-font-smoothing:antialiased;
+  display:flex;
+  justify-content:center;
+  padding:clamp(18px,6vw,72px) clamp(14px,5vw,24px);
+}
+
+.keepsake{
+  width:100%;
+  max-width:600px;
+  background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.022));
+  border:1px solid var(--edge);
+  border-radius:20px;
+  padding:clamp(20px,5vw,38px);
+  box-shadow:0 1px 0 rgba(255,255,255,.08) inset, 0 30px 70px -40px rgba(0,0,0,.9);
+}
+
+.eyebrow{
+  margin:0;
+  font-size:10px;
+  letter-spacing:.32em;
+  text-transform:uppercase;
+  color:var(--muted);
+  text-align:center;
+}
+
+/* ---- the two-city stamp: the signature ---- */
+.stamp{
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  align-items:center;
+  gap:clamp(8px,3vw,20px);
+  margin-top:22px;
+}
+.stamp-divider{
+  width:1px;
+  height:56px;
+  background:linear-gradient(180deg,transparent,var(--edge) 22%,var(--edge) 78%,transparent);
+}
+.city{text-align:center}
+.city-name{
+  margin:0;
+  font-size:9.5px;
+  letter-spacing:.26em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+.city-time{
+  margin:7px 0 0;
+  font-family:var(--mono);
+  font-size:clamp(22px,6.4vw,30px);
+  font-weight:300;
+  letter-spacing:.03em;
+  font-variant-numeric:tabular-nums;
+  color:var(--lamp);
+}
+.city-date{
+  margin:5px 0 0;
+  font-size:11px;
+  letter-spacing:.09em;
+  color:var(--muted);
+}
+
+.aside{
+  margin:16px 0 0;
+  text-align:center;
+  font-family:var(--serif);
+  font-style:italic;
+  font-size:14px;
+  line-height:1.5;
+  color:var(--muted);
+}
+
+/* ---- the count ---- */
+.count{
+  position:relative;
+  margin-top:30px;
+  padding:24px 0 22px;
+  border-top:1px solid var(--edge);
+  border-bottom:1px solid var(--edge);
+  text-align:center;
+}
+.count::before{
+  content:"";
+  position:absolute;
+  left:50%;top:50%;
+  width:min(340px,92%);
+  height:120px;
+  transform:translate(-50%,-50%);
+  background:radial-gradient(closest-side,rgba(243,197,142,.20),transparent 72%);
+  filter:blur(6px);
+  pointer-events:none;
+  animation:breathe 5.5s ease-in-out infinite;
+}
+@keyframes breathe{0%,100%{opacity:.55}50%{opacity:1}}
+
+.count-label{
+  position:relative;
+  margin:0 0 12px;
+  font-size:10px;
+  letter-spacing:.28em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+.count-main{
+  position:relative;
+  margin:0;
+  font-family:var(--mono);
+  font-weight:300;
+  font-size:clamp(30px,9vw,54px);
+  letter-spacing:.02em;
+  font-variant-numeric:tabular-nums;
+  line-height:1.05;
+  text-shadow:0 0 26px rgba(243,197,142,.28);
+}
+.count-main .unit{font-size:.5em;color:var(--muted);letter-spacing:.08em}
+.count-sub{
+  position:relative;
+  margin:12px 0 0;
+  font-size:13.5px;
+  letter-spacing:.05em;
+  color:var(--muted);
+  font-variant-numeric:tabular-nums;
+}
+
+/* ---- the note ---- */
+.note{margin:28px 0 0;text-align:center}
+.note-line{
+  margin:0;
+  font-family:var(--serif);
+  font-size:clamp(19px,4.8vw,24px);
+  line-height:1.4;
+  letter-spacing:.005em;
+}
+.note-line em{font-style:italic;color:var(--lamp)}
+.note-sub{
+  margin:14px auto 0;
+  max-width:40ch;
+  font-size:14.5px;
+  line-height:1.62;
+  color:var(--muted);
+}
+
+.block{margin-top:30px;padding-top:18px;border-top:1px solid var(--edge)}
+.block-title{
+  margin:0 0 14px;
+  font-size:10px;
+  letter-spacing:.28em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+
+.totals{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(104px,1fr));
+  gap:14px 10px;
+  margin:0;
+}
+.total{margin:0}
+.total dt{font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.total dd{
+  margin:6px 0 0;
+  font-family:var(--mono);
+  font-weight:300;
+  font-size:17px;
+  font-variant-numeric:tabular-nums;
+  color:var(--cream);
+}
+
+.rows{list-style:none;margin:0;padding:0}
+.rows li{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:6px 16px;
+  padding:11px 0;
+  border-bottom:1px solid rgba(255,255,255,.07);
+  font-size:14px;
+}
+.rows li:last-child{border-bottom:0}
+.rows .when{
+  font-family:var(--mono);
+  font-size:11.5px;
+  font-variant-numeric:tabular-nums;
+  color:var(--muted);
+  text-align:right;
+  letter-spacing:.02em;
+}
+.rows .soon{color:var(--rose)}
+
+.clock{
+  margin-top:26px;
+  padding-top:16px;
+  border-top:1px solid var(--edge);
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  gap:6px 18px;
+  font-family:var(--mono);
+  font-size:11.5px;
+  font-variant-numeric:tabular-nums;
+  color:var(--muted);
+}
+
+.footer{
+  margin-top:22px;
+  text-align:center;
+  font-size:11px;
+  letter-spacing:.06em;
+  color:rgba(169,156,196,.7);
+}
+
+.sr-only{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;
+}
+
+@media (prefers-reduced-motion:reduce){
+  .count::before{animation:none;opacity:.75}
+}
+</style>
+</head>
+<body>
+
+<main class="keepsake">
+
+  <p class="eyebrow">For someone I love</p>
+
+  <section class="stamp" aria-label="The moment, in both cities">
+    <div class="city">
+      <p class="city-name">Bangalore</p>
+      <p class="city-time">01:29</p>
+      <p class="city-date">Sat 25 July 2026</p>
+    </div>
+    <div class="stamp-divider" aria-hidden="true"></div>
+    <div class="city">
+      <p class="city-name">Dubai</p>
+      <p class="city-time">23:59</p>
+      <p class="city-date">Fri 24 July 2026</p>
+    </div>
+  </section>
+
+  <p class="aside">The same minute. Still yesterday where you were standing.</p>
+
+  <section class="count" aria-label="Time elapsed">
+    <p class="count-label">Time since</p>
+    <p class="count-main" id="countMain" aria-hidden="true"></p>
+    <p class="count-sub" id="countSub" aria-hidden="true"></p>
+    <p class="sr-only" id="srReadout" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="note">
+    <p class="note-line">You didn't stop loving her. You stopped <em>looking</em>.</p>
+    <p class="note-sub">Unfollowing someone you care about this much isn't the end of the caring — it's you deciding it doesn't get to run on someone else's posting schedule. This is how long you've meant it.</p>
+  </section>
+
+  <section class="block">
+    <h2 class="block-title">The same stretch, counted differently</h2>
+    <dl class="totals" id="totals"></dl>
+  </section>
+
+  <section class="block">
+    <h2 class="block-title">Coming up</h2>
+    <ul class="rows" id="marks"></ul>
+  </section>
+
+  <div class="clock">
+    <span id="nowBlr">—</span>
+    <span id="nowDxb">—</span>
+  </div>
+
+  <p class="footer">Counting from 01:29 IST · correct on any device, anywhere</p>
+
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  /* The mark: 25 July 2026, 01:29:00 in Bangalore (IST, GMT+05:30).
+     Stored as a true instant, so it stays correct in any device time zone. */
+  var MARK = Date.UTC(2026, 6, 24, 19, 59, 0);
+
+  var CITIES = [
+    { key: "blr", label: "Bangalore", tz: "Asia/Kolkata", fixed: 330 },
+    { key: "dxb", label: "Dubai",     tz: "Asia/Dubai",   fixed: 240 }
+  ];
+
+  var el = function (id) { return document.getElementById(id); };
+
+  var fmts = {};
+  CITIES.forEach(function (c) {
+    try {
+      var f = new Intl.DateTimeFormat("en-US", {
+        timeZone: c.tz, hourCycle: "h23",
+        year: "numeric", month: "2-digit", day: "2-digit",
+        hour: "2-digit", minute: "2-digit", second: "2-digit"
+      });
+      f.formatToParts(new Date());
+      fmts[c.key] = f;
+    } catch (e) { fmts[c.key] = null; }
+  });
+
+  // Wall-clock fields of an instant, in a given city.
+  function partsIn(city, ts) {
+    var f = fmts[city.key];
+    if (!f) { // no time-zone data available: use the city's fixed offset
+      var x = new Date(ts + city.fixed * 60000);
+      return { y: x.getUTCFullYear(), mo: x.getUTCMonth() + 1, d: x.getUTCDate(),
+               h: x.getUTCHours(), mi: x.getUTCMinutes(), s: x.getUTCSeconds(), wd: x.getUTCDay() };
+    }
+    var o = {}, parts = f.formatToParts(new Date(ts));
+    for (var i = 0; i < parts.length; i++) o[parts[i].type] = parts[i].value;
+    return { y: +o.year, mo: +o.month, d: +o.day, h: (+o.hour) % 24, mi: +o.minute, s: +o.second,
+             wd: new Date(Date.UTC(+o.year, +o.month - 1, +o.day)).getUTCDay() };
+  }
+
+  var BLR = CITIES[0], DXB = CITIES[1];
+
+  var MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  var DAYS = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+
+  function pad(n) { n = String(Math.abs(n)); return n.length < 2 ? "0" + n : n; }
+  function group(n) { return Math.floor(n).toLocaleString("en-US"); }
+  function plural(n, w) { return n + " " + w + (n === 1 ? "" : "s"); }
+  function daysInMonth(y, mo) { return new Date(Date.UTC(y, mo, 0)).getUTCDate(); }
+
+  function clock(city, ts) {
+    var p = partsIn(city, ts);
+    return pad(p.h) + ":" + pad(p.mi) + ":" + pad(p.s);
+  }
+  function dateShort(city, ts) {
+    var p = partsIn(city, ts);
+    return DAYS[p.wd] + " " + pad(p.d) + " " + MONTHS[p.mo - 1];
+  }
+  function bothStamp(ts) {
+    return "BLR " + dateShort(BLR, ts) + " " + clock(BLR, ts).slice(0, 5) +
+           "   ·   DXB " + dateShort(DXB, ts) + " " + clock(DXB, ts).slice(0, 5);
+  }
+
+  // Civil-calendar difference, measured in Bangalore.
+  function calendarDiff(fromTs, toTs) {
+    var a = partsIn(BLR, fromTs), b = partsIn(BLR, toTs);
+    var s = b.s - a.s, mi = b.mi - a.mi, h = b.h - a.h, d = b.d - a.d, mo = b.mo - a.mo, y = b.y - a.y;
+    if (s < 0) { s += 60; mi--; }
+    if (mi < 0) { mi += 60; h--; }
+    if (h < 0) { h += 24; d--; }
+    if (d < 0) {
+      var pm = b.mo === 1 ? 12 : b.mo - 1, py = b.mo === 1 ? b.y - 1 : b.y;
+      d += daysInMonth(py, pm); mo--;
+    }
+    if (mo < 0) { mo += 12; y--; }
+    return { y: y, mo: mo, d: d, h: h, mi: mi, s: s };
+  }
+
+  function coarse(ms) {
+    var s = Math.round(ms / 1000);
+    if (s < 60) return plural(s, "second");
+    var m = Math.round(s / 60);
+    if (m < 60) return plural(m, "minute");
+    var h = Math.round(m / 60);
+    if (h < 48) return plural(h, "hour");
+    var d = Math.floor(h / 24);
+    if (d < 60) return plural(d, "day");
+    var mo = Math.round(d / 30.44);
+    if (mo < 24) return plural(mo, "month");
+    return (d / 365.25).toFixed(1) + " years";
+  }
+
+  function upcoming(now) {
+    var out = [];
+    function push(label, at) { if (at > now) out.push({ label: label, at: at, inMs: at - now }); }
+
+    var days = (now - MARK) / 86400000;
+    [7, 30, 100, 365, 1000].forEach(function (step) {
+      var n = (Math.floor(days / step) + 1) * step;
+      push(group(n) + (n === 1 ? " day" : " days"), MARK + n * 86400000);
+    });
+    var hours = (now - MARK) / 3600000;
+    [100, 1000, 10000].forEach(function (step) {
+      var n = (Math.floor(hours / step) + 1) * step;
+      push(group(n) + " hours", MARK + n * 3600000);
+    });
+    var secs = (now - MARK) / 1000;
+    [1e6, 1e7, 1e8].forEach(function (step) {
+      var n = (Math.floor(secs / step) + 1) * step;
+      push(group(n) + " seconds", MARK + n * 1000);
+    });
+
+    var p = partsIn(BLR, MARK), years = calendarDiff(MARK, now).y + 1, yy = p.y + years;
+    var anniv = Date.UTC(yy, p.mo - 1, Math.min(p.d, daysInMonth(yy, p.mo)), p.h, p.mi, p.s) - 330 * 60000;
+    push(plural(years, "year"), anniv);
+
+    out.sort(function (a, b) { return a.inMs - b.inMs; });
+    return out.slice(0, 4);
+  }
+
+  var lastSecond = null, lastFrame = 0;
+
+  function render(now) {
+    var diff = Math.max(0, now - MARK);
+    var totalSec = Math.floor(diff / 1000);
+    if (totalSec === lastSecond) return;
+    lastSecond = totalSec;
+
+    var d = Math.floor(totalSec / 86400);
+    var h = Math.floor(totalSec % 86400 / 3600);
+    var mi = Math.floor(totalSec % 3600 / 60);
+    var s = totalSec % 60;
+
+    el("countMain").innerHTML = group(d) + "<span class=\"unit\">d</span> " +
+      pad(h) + ":" + pad(mi) + ":" + pad(s);
+
+    var c = calendarDiff(MARK, now), words = [];
+    if (c.y) words.push(plural(c.y, "year"));
+    if (c.mo) words.push(plural(c.mo, "month"));
+    if (c.d) words.push(plural(c.d, "day"));
+    words.push(c.h + "h " + c.mi + "m " + c.s + "s");
+    var line = words.join(", ");
+    el("countSub").textContent = line;
+    el("srReadout").textContent = "Time since: " + line;
+
+    el("nowBlr").textContent = "Bangalore  " + dateShort(BLR, now) + "  " + clock(BLR, now);
+    el("nowDxb").textContent = "Dubai  " + dateShort(DXB, now) + "  " + clock(DXB, now);
+
+    var totals = [
+      ["Weeks", (diff / 604800000).toFixed(2)],
+      ["Days", (diff / 86400000).toFixed(2)],
+      ["Hours", group(diff / 3600000)],
+      ["Minutes", group(diff / 60000)],
+      ["Seconds", group(diff / 1000)]
+    ], html = "", i;
+    for (i = 0; i < totals.length; i++) {
+      html += "<div class=\"total\"><dt>" + totals[i][0] + "</dt><dd>" + totals[i][1] + "</dd></div>";
+    }
+    el("totals").innerHTML = html;
+
+    var marks = upcoming(now), rows = "";
+    for (i = 0; i < marks.length; i++) {
+      var soon = marks[i].inMs < 86400000 ? " soon" : "";
+      rows += "<li><span>" + marks[i].label + "<span class=\"when" + soon + "\"> · in " +
+              coarse(marks[i].inMs) + "</span></span><span class=\"when\">" +
+              bothStamp(marks[i].at) + "</span></li>";
+    }
+    el("marks").innerHTML = rows;
+  }
+
+  function frame(t) {
+    if (t - lastFrame > 200) { lastFrame = t; render(Date.now()); }
+    requestAnimationFrame(frame);
+  }
+
+  render(Date.now());
+  requestAnimationFrame(frame);
+})();
+</script>
+
+</body>
+</html>
